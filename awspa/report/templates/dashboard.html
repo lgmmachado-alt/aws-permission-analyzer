@@ -1,0 +1,65 @@
+<section class="dashboard">
+
+    <div class="dashboard-header">
+
+        <div class="dashboard-title">
+
+            <h1>AWS Permission Analyzer</h1>
+
+            <p>
+                Relatório Executivo de Análise de Menor Privilégio
+            </p>
+
+        </div>
+
+        <div class="dashboard-meta">
+
+            <div class="meta-item">
+
+                <span class="meta-label">Gerado em</span>
+
+                <span class="meta-value">
+                    {{ summary.generated_at.strftime("%d/%m/%Y %H:%M") }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-hero">
+
+        <div class="hero-card">
+
+            <span class="hero-title">
+                Principal Resultado
+            </span>
+
+        <div class="hero-value">
+
+			{{ "%.1f"|format(summary.reduction) }}%
+
+		</div>
+
+		<div class="hero-description">
+
+			Redução potencial estimada das permissões concedidas com base nas evidências observadas.
+
+		</div>
+
+        </div>
+
+    </div>
+
+    <div class="cards-grid">
+
+        {% for card in summary.cards %}
+
+            {% include "components/card.html" %}
+
+        {% endfor %}
+
+    </div>
+
+</section>

@@ -1,0 +1,117 @@
+<section class="section">
+
+    <h2>Riscos Identificados</h2>
+
+    {% if findings.total == 0 %}
+
+        <div class="success-box">
+
+            <h3>✅ Nenhum risco relevante identificado</h3>
+
+            <p>
+
+                Não foram identificados riscos relevantes durante a análise das
+                permissões IAM concedidas e das evidências coletadas no AWS
+                CloudTrail.
+
+            </p>
+
+            <p>
+
+                A identidade apresentou um perfil consistente com as atividades
+                observadas durante a janela de análise.
+
+            </p>
+
+        </div>
+
+    {% else %}
+
+        {% for finding in findings.findings %}
+
+        <div class="finding {{ finding.severity|lower }}">
+
+            <div class="finding-header">
+
+            <div class="finding-title-row">
+
+				<h3>
+
+					{{ finding.icon }}
+					{{ finding.title }}
+
+				</h3>
+
+				<span class="severity-badge {{ finding.severity|lower }}">
+
+					{% if finding.severity == "HIGH" %}
+						ALTO
+					{% elif finding.severity == "MEDIUM" %}
+						MÉDIO
+					{% elif finding.severity == "LOW" %}
+						BAIXO
+					{% else %}
+						{{ finding.severity }}
+					{% endif %}
+
+				</span>
+
+			</div>
+
+            </div>
+
+            <p class="finding-description">
+
+                {{ finding.description }}
+
+            </p>
+
+            <div class="finding-section">
+
+                <strong>Impacto</strong>
+
+                <p>
+
+                    Este resultado indica uma oportunidade para reduzir a superfície
+                    de ataque da identidade analisada, removendo permissões que não
+                    apresentaram evidências de utilização durante o período
+                    considerado.
+
+                </p>
+
+            </div>
+
+            <div class="finding-section">
+
+                <strong>Recomendação</strong>
+
+                <p>
+
+                    {{ finding.recommendation }}
+
+                </p>
+
+            </div>
+
+            <div class="finding-section">
+
+                <strong>Confiabilidade da recomendação</strong>
+
+                <p>
+
+                    A recomendação foi gerada a partir das evidências observadas
+                    nos eventos do AWS CloudTrail. Antes da implantação em
+                    produção, recomenda-se validar a política IAM proposta em um
+                    ambiente controlado.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+</section>

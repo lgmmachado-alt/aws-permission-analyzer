@@ -1,0 +1,32 @@
+trigger:
+  branches:
+    include:
+      - feature/cloudtrail-streaming
+
+pr:
+  branches:
+    include:
+      - feature/cloudtrail-streaming
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- task: UsePythonVersion@0
+  displayName: "Use Python 3.12"
+  inputs:
+    versionSpec: "3.12"
+
+- script: |
+    python --version
+    python -m pip install --upgrade pip
+  displayName: "Prepare Python"
+
+- script: |
+    python -m pip install -r requirements.txt
+  displayName: "Install dependencies"
+
+- script: |
+    python -m pytest tests/resource tests/engine awspa/iam/generator/tests -q
+  displayName: "Run test suite"

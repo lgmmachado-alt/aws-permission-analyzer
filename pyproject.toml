@@ -1,0 +1,7 @@
+[project]
+name = "aws-permission-analyzer"
+version = "0.1.0"
+description = "AWS Permission Analyzer"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,41 @@
+<section class="section">
+
+    <h2>🎯 Principal Resultado</h2>
+
+    <div class="success-box">
+
+        <h3>
+
+            Redução estimada de
+            <strong>{{ "%.1f"|format(least_privilege.statistics.reduction) }}%</strong>
+            das permissões concedidas
+
+        </h3>
+
+        <p>
+
+            Foram analisadas
+            <strong>{{ least_privilege.statistics.granted }}</strong>
+            permissões IAM concedidas à identidade durante o período selecionado.
+
+        </p>
+
+        <p>
+
+            Destas, apenas
+            <strong>{{ least_privilege.statistics.used }}</strong>
+            apresentaram evidência de utilização no AWS CloudTrail.
+
+        </p>
+
+        <p>
+
+            Como resultado, foi gerada automaticamente uma política IAM contendo
+            apenas as permissões efetivamente utilizadas, reduzindo a superfície
+            de ataque e simplificando a governança de acesso.
+
+        </p>
+
+    </div>
+
+</section>

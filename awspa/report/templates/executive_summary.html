@@ -1,0 +1,38 @@
+<section class="section executive-summary">
+
+    <h2>{{ executive.title }}</h2>
+
+    <div class="card executive-card">
+
+        <div class="executive-highlight">
+            <span class="executive-badge">
+                Avaliação Executiva
+            </span>
+        </div>
+
+        {% for paragraph in executive.paragraphs %}
+
+        <p class="executive-paragraph">
+            {{ paragraph }}
+        </p>
+
+        {% endfor %}
+
+        <div class="executive-note">
+
+            <strong>Recomendação</strong>
+
+            <p>
+
+                Antes de substituir a política IAM atualmente utilizada,
+                valide a política gerada em ambiente de homologação e
+                confirme que todas as operações esperadas continuam
+                funcionando corretamente.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>

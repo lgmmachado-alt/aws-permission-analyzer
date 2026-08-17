@@ -1,0 +1,22 @@
+{
+    "iam:PassRole": {
+        "severity": "Critical",
+        "score": 98,
+        "privilege_escalation": true,
+        "reason": "Allows delegation of privileged IAM roles.",
+        "mitre": ["T1098"]
+    },
+
+    "iam:CreatePolicyVersion": {
+        "severity": "Critical",
+        "score": 99,
+        "privilege_escalation": true,
+        "reason": "Can create a new default policy with elevated privileges."
+    },
+
+    "sts:AssumeRole": {
+        "severity": "High",
+        "score": 85,
+        "reason": "Allows assuming IAM roles."
+    }
+}

@@ -1,0 +1,93 @@
+<section class="analysis-target">
+
+    <div class="section-title">
+
+        👤 Identidade Analisada
+
+    </div>
+
+    <div class="target-grid">
+
+        <div class="target-card">
+
+            <div class="label">
+
+                👤 Usuário
+
+            </div>
+
+            <div class="value">
+
+                {{ analysis.username }}
+
+            </div>
+
+        </div>
+
+        <div class="target-card">
+
+            <div class="label">
+
+                🔐 Perfil AWS
+
+            </div>
+
+            <div class="value">
+
+                {{ analysis.profile }}
+
+            </div>
+
+        </div>
+
+        <div class="target-card">
+
+            <div class="label">
+
+                ☁️ Conta AWS
+
+            </div>
+
+            <div class="value">
+
+                {{ analysis.account_id }}
+
+            </div>
+
+        </div>
+
+        <div class="target-card">
+
+            <div class="label">
+
+                📅 Relatório gerado em
+
+            </div>
+
+            <div class="value">
+
+                {{ analysis.generated_at.strftime("%d/%m/%Y %H:%M") }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="arn-box">
+
+        <div class="label">
+
+            🔑 ARN da Identidade
+
+        </div>
+
+        <div class="arn">
+
+            {{ analysis.arn }}
+
+        </div>
+
+    </div>
+
+</section>

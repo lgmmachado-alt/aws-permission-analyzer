@@ -1,0 +1,257 @@
+<section class="analytics">
+
+    <div class="analytics-header">
+
+        <h2>Analytics</h2>
+
+        <p>
+            CloudTrail activity and Least Privilege insights
+        </p>
+
+    </div>
+
+    <div class="charts-grid">
+
+        <div class="chart-card">
+
+            <h3>Permissions Usage</h3>
+
+            <canvas id="usageChart"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Risk Distribution</h3>
+
+            <canvas id="riskChart"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Top AWS Services</h3>
+
+            <canvas id="servicesChart"></canvas>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Activity Timeline</h3>
+
+            <canvas id="timelineChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const usageData = {
+
+    labels: {{ analytics.used_vs_unused.labels | tojson }},
+
+    datasets: [{
+
+        data: {{ analytics.used_vs_unused.values | tojson }}
+
+    }]
+
+};
+
+const riskData = {
+
+    labels: {{ analytics.risk_distribution.labels | tojson }},
+
+    datasets: [{
+
+        data: {{ analytics.risk_distribution.values | tojson }}
+
+    }]
+
+};
+
+const servicesData = {
+
+    labels: {{ analytics.top_services.labels | tojson }},
+
+    datasets: [{
+
+        label: "Permissions",
+
+        data: {{ analytics.top_services.values | tojson }}
+
+    }]
+
+};
+
+const timelineData = {
+
+    labels: {{ analytics.timeline.labels | tojson }},
+
+    datasets: [{
+
+        label: "Events",
+
+        data: {{ analytics.timeline.values | tojson }},
+
+        fill: false,
+
+        tension: 0.35
+
+    }]
+
+};
+
+new Chart(
+
+    document.getElementById("usageChart"),
+
+    {
+
+        type: "doughnut",
+
+        data: usageData,
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom"
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+new Chart(
+
+    document.getElementById("riskChart"),
+
+    {
+
+        type: "doughnut",
+
+        data: riskData,
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom"
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+new Chart(
+
+    document.getElementById("servicesChart"),
+
+    {
+
+        type: "bar",
+
+        data: servicesData,
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+new Chart(
+
+    document.getElementById("timelineChart"),
+
+    {
+
+        type: "line",
+
+        data: timelineData,
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            }
+
+        }
+
+    }
+
+);
+
+</script>

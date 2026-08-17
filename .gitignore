@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+
+output/*
+!output/.gitkeep
+
+*.csv
+*.xlsx
+
+.env
+
+.vscode/settings.json
+
+cloudtrail.db
+awspa/iam/cache/

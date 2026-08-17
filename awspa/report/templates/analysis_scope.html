@@ -1,0 +1,128 @@
+<section class="section">
+
+    <h2>Escopo da Análise</h2>
+
+    <div class="scope-intro">
+
+        <p>
+
+            A política IAM recomendada foi gerada exclusivamente com base nas
+            evidências observadas nos eventos do AWS CloudTrail durante a janela
+            de análise selecionada.
+
+        </p>
+
+    </div>
+
+    <div class="scope-grid">
+
+        <div class="scope-card">
+
+            <div class="scope-icon">🕒</div>
+
+            <div class="scope-value">
+                {{ analysis_scope.analysis_window }}
+            </div>
+
+            <div class="scope-label">
+                Janela da Análise
+            </div>
+
+        </div>
+
+        <div class="scope-card">
+
+            <div class="scope-icon">☁</div>
+
+            <div class="scope-value">
+                {{ "{:,}".format(analysis_scope.cloudtrail_events) }}
+            </div>
+
+            <div class="scope-label">
+                Eventos CloudTrail
+            </div>
+
+        </div>
+
+        <div class="scope-card">
+
+            <div class="scope-icon">🔐</div>
+
+            <div class="scope-value">
+                {{ analysis_scope.granted }}
+            </div>
+
+            <div class="scope-label">
+                Permissões Concedidas
+            </div>
+
+        </div>
+
+        <div class="scope-card">
+
+            <div class="scope-icon">✅</div>
+
+            <div class="scope-value">
+                {{ analysis_scope.used }}
+            </div>
+
+            <div class="scope-label">
+                Permissões Utilizadas
+            </div>
+
+        </div>
+
+        <div class="scope-card">
+
+            <div class="scope-icon">⚠</div>
+
+            <div class="scope-value">
+                {{ analysis_scope.unused }}
+            </div>
+
+            <div class="scope-label">
+                Sem Evidência de Uso
+            </div>
+
+        </div>
+
+        <div class="scope-card">
+
+            <div class="scope-icon">⚙</div>
+
+            <div class="scope-value">
+                {{ analysis_scope.services }}
+            </div>
+
+            <div class="scope-label">
+                Serviços AWS
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="info-box">
+
+        <strong>Como interpretar esta análise</strong>
+
+        <p>
+
+            A política IAM recomendada considera apenas as atividades
+            efetivamente observadas durante a janela de análise. Operações
+            sazonais, emergenciais ou executadas com baixa frequência podem não
+            estar representadas na recomendação.
+
+        </p>
+
+        <p>
+
+            Antes de substituir uma política IAM existente, valide a política
+            gerada em um ambiente controlado e confirme que todos os processos
+            necessários continuam funcionando corretamente.
+
+        </p>
+
+    </div>
+
+</section>

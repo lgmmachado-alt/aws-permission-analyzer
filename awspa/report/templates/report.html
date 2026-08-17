@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+{% include "header.html" %}
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        {% include "analysis_target.html" %}
+
+    </header>
+
+    <main>
+
+        {# Dashboard Executivo #}
+        {% include "dashboard.html" %}
+
+        {# Resumo Executivo #}
+        {% include "executive_summary.html" %}
+
+        {% include "analysis_scope.html" %}
+
+        {# Análise de Segurança (substitui Achados) #}
+        {% include "security.html" %}
+
+        {# Política IAM de Menor Privilégio #}
+        {% include "least_privilege.html" %}
+
+		{% include "validation.html" %}
+
+        {# Tabela completa de permissões #}
+        {% include "table.html" %}
+
+    </main>
+
+</div>
+
+{% include "footer.html" %}
+
+</body>
+
+</html>

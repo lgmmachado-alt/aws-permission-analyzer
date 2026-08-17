@@ -1,0 +1,144 @@
+<section class="section">
+
+    <h2>Validação da Política IAM</h2>
+
+    <div class="policy-card">
+
+        <div class="policy-header">
+
+            <div>
+
+                {% if validation.error_count == 0 %}
+
+                <span class="policy-status">
+                    ✅ POLÍTICA VÁLIDA
+                </span>
+
+                {% else %}
+
+                <span class="policy-status">
+                    ⚠️ REQUER REVISÃO
+                </span>
+
+                {% endif %}
+
+                <h3>
+
+                    Resultado da validação pelo IAM Access Analyzer
+
+                </h3>
+
+            </div>
+
+        </div>
+
+        <p class="policy-description">
+
+            A política gerada foi validada utilizando os validadores locais
+            e o IAM Access Analyzer para identificar erros,
+            avisos e recomendações antes da implantação.
+
+        </p>
+
+        <div class="policy-metrics">
+
+            <div class="policy-metric">
+
+                <div class="metric-value">
+                    {{ validation.error_count }}
+                </div>
+
+                <div class="metric-label">
+                    Erros
+                </div>
+
+            </div>
+
+            <div class="policy-metric">
+
+                <div class="metric-value">
+                    {{ validation.warning_count }}
+                </div>
+
+                <div class="metric-label">
+                    Avisos
+                </div>
+
+            </div>
+
+            <div class="policy-metric">
+
+                <div class="metric-value">
+                    {{ validation.info_count }}
+                </div>
+
+                <div class="metric-label">
+                    Informações
+                </div>
+
+            </div>
+
+        </div>
+
+        {% if validation.findings %}
+
+        <table class="results-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Severidade</th>
+
+                    <th>Código</th>
+
+                    <th>Mensagem</th>
+
+                    <th>Recomendação</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for finding in validation.findings %}
+
+                <tr>
+
+                    <td>{{ finding.severity }}</td>
+
+                    <td>{{ finding.code }}</td>
+
+                    <td>{{ finding.message }}</td>
+
+                    <td>{{ finding.recommendation }}</td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="info-box">
+
+            <strong>Nenhum problema encontrado</strong>
+
+            <p>
+
+                A política não apresentou erros, avisos ou recomendações
+                durante o processo de validação.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>

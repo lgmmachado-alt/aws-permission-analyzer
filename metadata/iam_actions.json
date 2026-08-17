@@ -1,0 +1,65 @@
+{
+  "ec2:DescribeInstances": {
+    "resource_level": false,
+    "resource_types": [],
+    "access_level": "Read"
+  },
+
+  "ec2:DescribeVolumes": {
+    "resource_level": false,
+    "resource_types": [],
+    "access_level": "Read"
+  },
+
+  "ec2:DescribeSnapshots": {
+    "resource_level": false,
+    "resource_types": [],
+    "access_level": "Read"
+  },
+
+  "ec2:AssociateAddress": {
+    "resource_level": true,
+    "resource_types": [
+      "network-interface"
+    ],
+    "access_level": "Write"
+  },
+
+  "ec2:AllocateAddress": {
+    "resource_level": false,
+    "resource_types": [],
+    "access_level": "Write"
+  },
+
+  "kms:Decrypt": {
+    "resource_level": true,
+    "resource_types": [
+      "key"
+    ],
+    "access_level": "Read"
+  },
+
+  "kms:DescribeKey": {
+    "resource_level": true,
+    "resource_types": [
+      "key"
+    ],
+    "access_level": "Read"
+  },
+
+  "s3:GetObject": {
+    "resource_level": true,
+    "resource_types": [
+      "object"
+    ],
+    "access_level": "Read"
+  },
+
+  "s3:ListBucket": {
+    "resource_level": true,
+    "resource_types": [
+      "bucket"
+    ],
+    "access_level": "List"
+  }
+}

@@ -1,0 +1,135 @@
+<section class="section">
+
+    <h2>Política IAM de Menor Privilégio</h2>
+
+    <div class="policy-card">
+
+        <div class="policy-header">
+
+            <div>
+
+                <span class="policy-status">
+
+                    ✅ PRONTA PARA VALIDAÇÃO
+
+                </span>
+
+                <h3>
+
+                    Política gerada automaticamente
+
+                </h3>
+
+            </div>
+
+        </div>
+
+        <p class="policy-description">
+
+            A política abaixo foi gerada exclusivamente com base nas
+            permissões que apresentaram evidências de utilização durante a
+            janela analisada no AWS CloudTrail.
+
+        </p>
+
+        <div class="policy-metrics">
+
+            <div class="policy-metric">
+
+                <div class="metric-value">
+
+                    {{ least_privilege_summary.used }}
+
+                </div>
+
+                <div class="metric-label">
+
+                    Permissões Utilizadas
+
+                </div>
+
+            </div>
+
+            <div class="policy-metric">
+
+                <div class="metric-value">
+
+                    {{ least_privilege_summary.services }}
+
+                </div>
+
+                <div class="metric-label">
+
+                    Serviços Identificados
+
+                </div>
+
+            </div>
+
+            <div class="policy-metric">
+
+                <div class="metric-value">
+
+                    {{ "%.1f"|format(
+                        least_privilege_summary.reduction
+                    ) }}%
+
+                </div>
+
+                <div class="metric-label">
+
+                    Redução Estimada
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="info-box">
+
+            <strong>Recomendação</strong>
+
+            <p>
+
+                Antes de substituir a política atualmente utilizada,
+                valide a política gerada em ambiente de homologação
+                e confirme que todas as operações esperadas continuam
+                funcionando normalmente.
+
+            </p>
+
+        </div>
+
+        <div class="download-box">
+
+            <a
+                class="download-button"
+                href="least_privilege.json"
+                download>
+
+                ⬇ Baixar Política IAM
+
+            </a>
+
+            <div class="download-note">
+
+                Arquivo gerado:
+
+                <code>least_privilege.json</code>
+
+            </div>
+
+        </div>
+
+        <div class="policy-preview">
+
+            <h3>Pré-visualização da Política</h3>
+
+            <pre><code>{{ least_privilege_document | tojson }}</code></pre>
+
+        </div>
+
+    </div>
+
+</section>

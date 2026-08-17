@@ -1,0 +1,47 @@
+{
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AWSService",
+        "invokedBy": "trustedadvisor.amazonaws.com"
+    },
+    "eventTime": "2026-01-01T00:03:07Z",
+    "eventSource": "sts.amazonaws.com",
+    "eventName": "AssumeRole",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "trustedadvisor.amazonaws.com",
+    "userAgent": "trustedadvisor.amazonaws.com",
+    "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/aws-service-role/trustedadvisor.amazonaws.com/AWSServiceRoleForTrustedAdvisor",
+        "roleSessionName": "TrustedAdvisor_123456789012_TEST",
+        "durationSeconds": 900
+    },
+    "responseElements": {
+        "credentials": {
+            "accessKeyId": "ASIAEXAMPLE123456789",
+            "sessionToken": "EXAMPLE_SESSION_TOKEN_NOT_A_REAL_CREDENTIAL",
+            "expiration": "2026-01-01T00:18:07Z"
+        },
+        "assumedRoleUser": {
+            "assumedRoleId": "AROAEXAMPLE123456789:TrustedAdvisor_123456789012_TEST",
+            "arn": "arn:aws:sts::123456789012:assumed-role/AWSServiceRoleForTrustedAdvisor/TrustedAdvisor_123456789012_TEST"
+        }
+    },
+    "additionalEventData": {
+        "ExtendedRequestId": "EXAMPLE_EXTENDED_REQUEST_ID"
+    },
+    "requestID": "00000000-0000-4000-8000-000000000003",
+    "eventID": "00000000-0000-4000-8000-000000000004",
+    "readOnly": true,
+    "resources": [
+        {
+            "accountId": "123456789012",
+            "type": "AWS::IAM::Role",
+            "ARN": "arn:aws:iam::123456789012:role/aws-service-role/trustedadvisor.amazonaws.com/AWSServiceRoleForTrustedAdvisor"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "123456789012",
+    "sharedEventID": "00000000-0000-4000-8000-000000000005",
+    "eventCategory": "Management"
+}

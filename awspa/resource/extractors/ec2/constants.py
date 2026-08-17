@@ -1,0 +1,6 @@
+INSTANCE = "instance"
+SUBNET = "subnet"
+SECURITY_GROUP = "security-group"
+VOLUME = "volume"
+SNAPSHOT = "snapshot"
+VPC = "vpc"

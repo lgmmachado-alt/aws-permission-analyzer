@@ -1,0 +1,188 @@
+<section class="table-section">
+
+    <div class="table-header">
+
+        <div>
+
+            <h2>Permissões IAM</h2>
+
+            <p>
+                Permissões concedidas e análise de utilização com base
+                nos eventos registrados no AWS CloudTrail.
+            </p>
+
+        </div>
+
+        <div class="table-actions">
+
+            <input
+
+                id="permissionSearch"
+
+                type="text"
+
+                placeholder="🔎 Pesquisar permissão..."
+
+            >
+
+            <select id="statusFilter">
+
+                <option value="all">
+
+                    Todas
+
+                </option>
+
+                <option value="used">
+
+                    Utilizadas
+
+                </option>
+
+                <option value="unused">
+
+                    Sem evidência de uso
+
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <table id="permissionTable">
+
+        <thead>
+
+            <tr>
+
+                <th>Permissão IAM</th>
+
+                <th>Serviço</th>
+
+                <th>Situação</th>
+
+                <th>Ocorrências</th>
+
+                <th>Última utilização</th>
+
+                <th>Risco</th>
+
+                <th>Recomendação</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for result in results %}
+
+            <tr
+                data-used="{{ 'true' if result.usage.used else 'false' }}"
+            >
+
+                <td>
+
+                    <code>
+
+                        {{ result.permission.action }}
+
+                    </code>
+
+                </td>
+
+                <td>
+
+                    {{ result.permission.action.split(':')[0] }}
+
+                </td>
+
+                <td>
+
+                    {% if result.usage.used %}
+
+                        <span class="badge green">
+
+                            UTILIZADA
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge orange">
+
+                            SEM EVIDÊNCIA
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {{ result.usage.event_count }}
+
+                </td>
+
+                <td>
+
+                    {% if result.usage.last_used %}
+
+                        {{ result.usage.last_used.strftime("%d/%m/%Y %H:%M") }}
+
+                    {% else %}
+
+                        -
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if result.risk.score >= 80 %}
+
+                        <span class="badge red">
+
+                            ALTO
+
+                        </span>
+
+                    {% elif result.risk.score >= 50 %}
+
+                        <span class="badge orange">
+
+                            MÉDIO
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge green">
+
+                            BAIXO
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {{ result.recommendation }}
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
